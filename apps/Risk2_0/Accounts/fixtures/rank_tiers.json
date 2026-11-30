@@ -1,0 +1,90 @@
+[
+  {
+    "model": "Accounts.ranktier",
+    "pk": 1,
+    "fields": {
+      "nome_rango": "Recluta",
+      "ordine_grado": 1,
+      "min_lp": 0,
+      "max_lp": 99,
+      "badge_icon": "rank_1_recluta.svg"
+    }
+  },
+  {
+    "model": "Accounts.ranktier",
+    "pk": 2,
+    "fields": {
+      "nome_rango": "Caporale",
+      "ordine_grado": 2,
+      "min_lp": 100,
+      "max_lp": 249,
+      "badge_icon": "rank_2_caporale.svg"
+    }
+  },
+  {
+    "model": "Accounts.ranktier",
+    "pk": 3,
+    "fields": {
+      "nome_rango": "Sergente",
+      "ordine_grado": 3,
+      "min_lp": 250,
+      "max_lp": 449,
+      "badge_icon": "rank_3_sergente.svg"
+    }
+  },
+  {
+    "model": "Accounts.ranktier",
+    "pk": 4,
+    "fields": {
+      "nome_rango": "Tenente",
+      "ordine_grado": 4,
+      "min_lp": 450,
+      "max_lp": 699,
+      "badge_icon": "rank_4_tenente.svg"
+    }
+  },
+  {
+    "model": "Accounts.ranktier",
+    "pk": 5,
+    "fields": {
+      "nome_rango": "Capitano",
+      "ordine_grado": 5,
+      "min_lp": 700,
+      "max_lp": 999,
+      "badge_icon": "rank_5_capitano.svg"
+    }
+  },
+  {
+    "model": "Accounts.ranktier",
+    "pk": 6,
+    "fields": {
+      "nome_rango": "Maggiore",
+      "ordine_grado": 6,
+      "min_lp": 1000,
+      "max_lp": 1399,
+      "badge_icon": "rank_6_maggiore.svg"
+    }
+  },
+  {
+    "model": "Accounts.ranktier",
+    "pk": 7,
+    "fields": {
+      "nome_rango": "Colonnello",
+      "ordine_grado": 7,
+      "min_lp": 1400,
+      "max_lp": 1899,
+      "badge_icon": "rank_7_colonnello.svg"
+    }
+  },
+  {
+    "model": "Accounts.ranktier",
+    "pk": 8,
+    "fields": {
+      "nome_rango": "Generale",
+      "ordine_grado": 8,
+      "min_lp": 1900,
+      "max_lp": null,
+      "badge_icon": "rank_8_generale.svg"
+    }
+  }
+]

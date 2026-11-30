@@ -1,0 +1,2278 @@
+[
+  {
+    "model": "GameCore.continent",
+    "pk": 1,
+    "fields": {
+      "nome": "Nord America",
+      "bonus_armate": 5
+    }
+  },
+  {
+    "model": "GameCore.continent",
+    "pk": 2,
+    "fields": {
+      "nome": "Sud America",
+      "bonus_armate": 2
+    }
+  },
+  {
+    "model": "GameCore.continent",
+    "pk": 3,
+    "fields": {
+      "nome": "Europa",
+      "bonus_armate": 5
+    }
+  },
+  {
+    "model": "GameCore.continent",
+    "pk": 4,
+    "fields": {
+      "nome": "Africa",
+      "bonus_armate": 3
+    }
+  },
+  {
+    "model": "GameCore.continent",
+    "pk": 5,
+    "fields": {
+      "nome": "Asia",
+      "bonus_armate": 7
+    }
+  },
+  {
+    "model": "GameCore.continent",
+    "pk": 6,
+    "fields": {
+      "nome": "Oceania",
+      "bonus_armate": 2
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 1,
+    "fields": {
+      "codice_svg": "alaska",
+      "nome": "Alaska",
+      "continent": 1
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 2,
+    "fields": {
+      "codice_svg": "northwest_territory",
+      "nome": "Territori del Nord-Ovest",
+      "continent": 1
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 3,
+    "fields": {
+      "codice_svg": "greenland",
+      "nome": "Groenlandia",
+      "continent": 1
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 4,
+    "fields": {
+      "codice_svg": "alberta",
+      "nome": "Alberta",
+      "continent": 1
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 5,
+    "fields": {
+      "codice_svg": "ontario",
+      "nome": "Ontario",
+      "continent": 1
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 6,
+    "fields": {
+      "codice_svg": "quebec",
+      "nome": "Quebec",
+      "continent": 1
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 7,
+    "fields": {
+      "codice_svg": "western_united_states",
+      "nome": "Stati Uniti Occidentali",
+      "continent": 1
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 8,
+    "fields": {
+      "codice_svg": "eastern_united_states",
+      "nome": "Stati Uniti Orientali",
+      "continent": 1
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 9,
+    "fields": {
+      "codice_svg": "central_america",
+      "nome": "America Centrale",
+      "continent": 1
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 10,
+    "fields": {
+      "codice_svg": "venezuela",
+      "nome": "Venezuela",
+      "continent": 2
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 11,
+    "fields": {
+      "codice_svg": "peru",
+      "nome": "Peru",
+      "continent": 2
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 12,
+    "fields": {
+      "codice_svg": "brazil",
+      "nome": "Brasile",
+      "continent": 2
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 13,
+    "fields": {
+      "codice_svg": "argentina",
+      "nome": "Argentina",
+      "continent": 2
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 14,
+    "fields": {
+      "codice_svg": "iceland",
+      "nome": "Islanda",
+      "continent": 3
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 15,
+    "fields": {
+      "codice_svg": "scandinavia",
+      "nome": "Scandinavia",
+      "continent": 3
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 16,
+    "fields": {
+      "codice_svg": "ukraine",
+      "nome": "Ucraina",
+      "continent": 3
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 17,
+    "fields": {
+      "codice_svg": "great_britain",
+      "nome": "Gran Bretagna",
+      "continent": 3
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 18,
+    "fields": {
+      "codice_svg": "northern_europe",
+      "nome": "Europa Settentrionale",
+      "continent": 3
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 19,
+    "fields": {
+      "codice_svg": "western_europe",
+      "nome": "Europa Occidentale",
+      "continent": 3
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 20,
+    "fields": {
+      "codice_svg": "southern_europe",
+      "nome": "Europa Meridionale",
+      "continent": 3
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 21,
+    "fields": {
+      "codice_svg": "north_africa",
+      "nome": "Africa del Nord",
+      "continent": 4
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 22,
+    "fields": {
+      "codice_svg": "egypt",
+      "nome": "Egitto",
+      "continent": 4
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 23,
+    "fields": {
+      "codice_svg": "east_africa",
+      "nome": "Africa Orientale",
+      "continent": 4
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 24,
+    "fields": {
+      "codice_svg": "congo",
+      "nome": "Congo",
+      "continent": 4
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 25,
+    "fields": {
+      "codice_svg": "south_africa",
+      "nome": "Africa del Sud",
+      "continent": 4
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 26,
+    "fields": {
+      "codice_svg": "madagascar",
+      "nome": "Madagascar",
+      "continent": 4
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 27,
+    "fields": {
+      "codice_svg": "ural",
+      "nome": "Urali",
+      "continent": 5
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 28,
+    "fields": {
+      "codice_svg": "siberia",
+      "nome": "Siberia",
+      "continent": 5
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 29,
+    "fields": {
+      "codice_svg": "yakursk",
+      "nome": "Jacuzia",
+      "continent": 5
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 30,
+    "fields": {
+      "codice_svg": "kamchatka",
+      "nome": "Kamchatka",
+      "continent": 5
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 31,
+    "fields": {
+      "codice_svg": "irkutsk",
+      "nome": "Cita",
+      "continent": 5
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 32,
+    "fields": {
+      "codice_svg": "mongolia",
+      "nome": "Mongolia",
+      "continent": 5
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 33,
+    "fields": {
+      "codice_svg": "japan",
+      "nome": "Giappone",
+      "continent": 5
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 34,
+    "fields": {
+      "codice_svg": "afghanistan",
+      "nome": "Afghanistan",
+      "continent": 5
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 35,
+    "fields": {
+      "codice_svg": "china",
+      "nome": "Cina",
+      "continent": 5
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 36,
+    "fields": {
+      "codice_svg": "middle_east",
+      "nome": "Medio Oriente",
+      "continent": 5
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 37,
+    "fields": {
+      "codice_svg": "india",
+      "nome": "India",
+      "continent": 5
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 38,
+    "fields": {
+      "codice_svg": "siam",
+      "nome": "Siam",
+      "continent": 5
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 39,
+    "fields": {
+      "codice_svg": "indonesia",
+      "nome": "Indonesia",
+      "continent": 6
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 40,
+    "fields": {
+      "codice_svg": "new_guinea",
+      "nome": "Nuova Guinea",
+      "continent": 6
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 41,
+    "fields": {
+      "codice_svg": "western_australia",
+      "nome": "Australia Occidentale",
+      "continent": 6
+    }
+  },
+  {
+    "model": "GameCore.territory",
+    "pk": 42,
+    "fields": {
+      "codice_svg": "eastern_australia",
+      "nome": "Australia Orientale",
+      "continent": 6
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 1,
+    "fields": {
+      "territory_a": 34,
+      "territory_b": 35
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 2,
+    "fields": {
+      "territory_a": 35,
+      "territory_b": 34
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 3,
+    "fields": {
+      "territory_a": 34,
+      "territory_b": 37
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 4,
+    "fields": {
+      "territory_a": 37,
+      "territory_b": 34
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 5,
+    "fields": {
+      "territory_a": 34,
+      "territory_b": 36
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 6,
+    "fields": {
+      "territory_a": 36,
+      "territory_b": 34
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 7,
+    "fields": {
+      "territory_a": 34,
+      "territory_b": 16
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 8,
+    "fields": {
+      "territory_a": 16,
+      "territory_b": 34
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 9,
+    "fields": {
+      "territory_a": 34,
+      "territory_b": 27
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 10,
+    "fields": {
+      "territory_a": 27,
+      "territory_b": 34
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 11,
+    "fields": {
+      "territory_a": 1,
+      "territory_b": 4
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 12,
+    "fields": {
+      "territory_a": 4,
+      "territory_b": 1
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 13,
+    "fields": {
+      "territory_a": 1,
+      "territory_b": 30
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 14,
+    "fields": {
+      "territory_a": 30,
+      "territory_b": 1
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 15,
+    "fields": {
+      "territory_a": 1,
+      "territory_b": 2
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 16,
+    "fields": {
+      "territory_a": 2,
+      "territory_b": 1
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 17,
+    "fields": {
+      "territory_a": 4,
+      "territory_b": 2
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 18,
+    "fields": {
+      "territory_a": 2,
+      "territory_b": 4
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 19,
+    "fields": {
+      "territory_a": 4,
+      "territory_b": 5
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 20,
+    "fields": {
+      "territory_a": 5,
+      "territory_b": 4
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 21,
+    "fields": {
+      "territory_a": 4,
+      "territory_b": 7
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 22,
+    "fields": {
+      "territory_a": 7,
+      "territory_b": 4
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 23,
+    "fields": {
+      "territory_a": 13,
+      "territory_b": 12
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 24,
+    "fields": {
+      "territory_a": 12,
+      "territory_b": 13
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 25,
+    "fields": {
+      "territory_a": 13,
+      "territory_b": 11
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 26,
+    "fields": {
+      "territory_a": 11,
+      "territory_b": 13
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 27,
+    "fields": {
+      "territory_a": 12,
+      "territory_b": 21
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 28,
+    "fields": {
+      "territory_a": 21,
+      "territory_b": 12
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 29,
+    "fields": {
+      "territory_a": 12,
+      "territory_b": 11
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 30,
+    "fields": {
+      "territory_a": 11,
+      "territory_b": 12
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 31,
+    "fields": {
+      "territory_a": 12,
+      "territory_b": 10
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 32,
+    "fields": {
+      "territory_a": 10,
+      "territory_b": 12
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 33,
+    "fields": {
+      "territory_a": 9,
+      "territory_b": 8
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 34,
+    "fields": {
+      "territory_a": 8,
+      "territory_b": 9
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 35,
+    "fields": {
+      "territory_a": 9,
+      "territory_b": 10
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 36,
+    "fields": {
+      "territory_a": 10,
+      "territory_b": 9
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 37,
+    "fields": {
+      "territory_a": 9,
+      "territory_b": 7
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 38,
+    "fields": {
+      "territory_a": 7,
+      "territory_b": 9
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 39,
+    "fields": {
+      "territory_a": 35,
+      "territory_b": 37
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 40,
+    "fields": {
+      "territory_a": 37,
+      "territory_b": 35
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 41,
+    "fields": {
+      "territory_a": 35,
+      "territory_b": 32
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 42,
+    "fields": {
+      "territory_a": 32,
+      "territory_b": 35
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 43,
+    "fields": {
+      "territory_a": 35,
+      "territory_b": 38
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 44,
+    "fields": {
+      "territory_a": 38,
+      "territory_b": 35
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 45,
+    "fields": {
+      "territory_a": 35,
+      "territory_b": 28
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 46,
+    "fields": {
+      "territory_a": 28,
+      "territory_b": 35
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 47,
+    "fields": {
+      "territory_a": 35,
+      "territory_b": 27
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 48,
+    "fields": {
+      "territory_a": 27,
+      "territory_b": 35
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 49,
+    "fields": {
+      "territory_a": 24,
+      "territory_b": 23
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 50,
+    "fields": {
+      "territory_a": 23,
+      "territory_b": 24
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 51,
+    "fields": {
+      "territory_a": 24,
+      "territory_b": 21
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 52,
+    "fields": {
+      "territory_a": 21,
+      "territory_b": 24
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 53,
+    "fields": {
+      "territory_a": 24,
+      "territory_b": 25
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 54,
+    "fields": {
+      "territory_a": 25,
+      "territory_b": 24
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 55,
+    "fields": {
+      "territory_a": 23,
+      "territory_b": 22
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 56,
+    "fields": {
+      "territory_a": 22,
+      "territory_b": 23
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 57,
+    "fields": {
+      "territory_a": 23,
+      "territory_b": 26
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 58,
+    "fields": {
+      "territory_a": 26,
+      "territory_b": 23
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 59,
+    "fields": {
+      "territory_a": 23,
+      "territory_b": 36
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 60,
+    "fields": {
+      "territory_a": 36,
+      "territory_b": 23
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 61,
+    "fields": {
+      "territory_a": 23,
+      "territory_b": 21
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 62,
+    "fields": {
+      "territory_a": 21,
+      "territory_b": 23
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 63,
+    "fields": {
+      "territory_a": 23,
+      "territory_b": 25
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 64,
+    "fields": {
+      "territory_a": 25,
+      "territory_b": 23
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 65,
+    "fields": {
+      "territory_a": 42,
+      "territory_b": 40
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 66,
+    "fields": {
+      "territory_a": 40,
+      "territory_b": 42
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 67,
+    "fields": {
+      "territory_a": 42,
+      "territory_b": 41
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 68,
+    "fields": {
+      "territory_a": 41,
+      "territory_b": 42
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 69,
+    "fields": {
+      "territory_a": 8,
+      "territory_b": 5
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 70,
+    "fields": {
+      "territory_a": 5,
+      "territory_b": 8
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 71,
+    "fields": {
+      "territory_a": 8,
+      "territory_b": 6
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 72,
+    "fields": {
+      "territory_a": 6,
+      "territory_b": 8
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 73,
+    "fields": {
+      "territory_a": 8,
+      "territory_b": 7
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 74,
+    "fields": {
+      "territory_a": 7,
+      "territory_b": 8
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 75,
+    "fields": {
+      "territory_a": 22,
+      "territory_b": 36
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 76,
+    "fields": {
+      "territory_a": 36,
+      "territory_b": 22
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 77,
+    "fields": {
+      "territory_a": 22,
+      "territory_b": 21
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 78,
+    "fields": {
+      "territory_a": 21,
+      "territory_b": 22
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 79,
+    "fields": {
+      "territory_a": 22,
+      "territory_b": 20
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 80,
+    "fields": {
+      "territory_a": 20,
+      "territory_b": 22
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 81,
+    "fields": {
+      "territory_a": 17,
+      "territory_b": 14
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 82,
+    "fields": {
+      "territory_a": 14,
+      "territory_b": 17
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 83,
+    "fields": {
+      "territory_a": 17,
+      "territory_b": 18
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 84,
+    "fields": {
+      "territory_a": 18,
+      "territory_b": 17
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 85,
+    "fields": {
+      "territory_a": 17,
+      "territory_b": 15
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 86,
+    "fields": {
+      "territory_a": 15,
+      "territory_b": 17
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 87,
+    "fields": {
+      "territory_a": 17,
+      "territory_b": 19
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 88,
+    "fields": {
+      "territory_a": 19,
+      "territory_b": 17
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 89,
+    "fields": {
+      "territory_a": 3,
+      "territory_b": 14
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 90,
+    "fields": {
+      "territory_a": 14,
+      "territory_b": 3
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 91,
+    "fields": {
+      "territory_a": 3,
+      "territory_b": 2
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 92,
+    "fields": {
+      "territory_a": 2,
+      "territory_b": 3
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 93,
+    "fields": {
+      "territory_a": 3,
+      "territory_b": 5
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 94,
+    "fields": {
+      "territory_a": 5,
+      "territory_b": 3
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 95,
+    "fields": {
+      "territory_a": 3,
+      "territory_b": 6
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 96,
+    "fields": {
+      "territory_a": 6,
+      "territory_b": 3
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 97,
+    "fields": {
+      "territory_a": 14,
+      "territory_b": 15
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 98,
+    "fields": {
+      "territory_a": 15,
+      "territory_b": 14
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 99,
+    "fields": {
+      "territory_a": 37,
+      "territory_b": 36
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 100,
+    "fields": {
+      "territory_a": 36,
+      "territory_b": 37
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 101,
+    "fields": {
+      "territory_a": 37,
+      "territory_b": 38
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 102,
+    "fields": {
+      "territory_a": 38,
+      "territory_b": 37
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 103,
+    "fields": {
+      "territory_a": 39,
+      "territory_b": 40
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 104,
+    "fields": {
+      "territory_a": 40,
+      "territory_b": 39
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 105,
+    "fields": {
+      "territory_a": 39,
+      "territory_b": 38
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 106,
+    "fields": {
+      "territory_a": 38,
+      "territory_b": 39
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 107,
+    "fields": {
+      "territory_a": 39,
+      "territory_b": 41
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 108,
+    "fields": {
+      "territory_a": 41,
+      "territory_b": 39
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 109,
+    "fields": {
+      "territory_a": 31,
+      "territory_b": 30
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 110,
+    "fields": {
+      "territory_a": 30,
+      "territory_b": 31
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 111,
+    "fields": {
+      "territory_a": 31,
+      "territory_b": 32
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 112,
+    "fields": {
+      "territory_a": 32,
+      "territory_b": 31
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 113,
+    "fields": {
+      "territory_a": 31,
+      "territory_b": 28
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 114,
+    "fields": {
+      "territory_a": 28,
+      "territory_b": 31
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 115,
+    "fields": {
+      "territory_a": 31,
+      "territory_b": 29
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 116,
+    "fields": {
+      "territory_a": 29,
+      "territory_b": 31
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 117,
+    "fields": {
+      "territory_a": 33,
+      "territory_b": 30
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 118,
+    "fields": {
+      "territory_a": 30,
+      "territory_b": 33
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 119,
+    "fields": {
+      "territory_a": 33,
+      "territory_b": 32
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 120,
+    "fields": {
+      "territory_a": 32,
+      "territory_b": 33
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 121,
+    "fields": {
+      "territory_a": 30,
+      "territory_b": 32
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 122,
+    "fields": {
+      "territory_a": 32,
+      "territory_b": 30
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 123,
+    "fields": {
+      "territory_a": 30,
+      "territory_b": 29
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 124,
+    "fields": {
+      "territory_a": 29,
+      "territory_b": 30
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 125,
+    "fields": {
+      "territory_a": 26,
+      "territory_b": 25
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 126,
+    "fields": {
+      "territory_a": 25,
+      "territory_b": 26
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 127,
+    "fields": {
+      "territory_a": 36,
+      "territory_b": 20
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 128,
+    "fields": {
+      "territory_a": 20,
+      "territory_b": 36
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 129,
+    "fields": {
+      "territory_a": 36,
+      "territory_b": 16
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 130,
+    "fields": {
+      "territory_a": 16,
+      "territory_b": 36
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 131,
+    "fields": {
+      "territory_a": 32,
+      "territory_b": 28
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 132,
+    "fields": {
+      "territory_a": 28,
+      "territory_b": 32
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 133,
+    "fields": {
+      "territory_a": 40,
+      "territory_b": 41
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 134,
+    "fields": {
+      "territory_a": 41,
+      "territory_b": 40
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 135,
+    "fields": {
+      "territory_a": 21,
+      "territory_b": 20
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 136,
+    "fields": {
+      "territory_a": 20,
+      "territory_b": 21
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 137,
+    "fields": {
+      "territory_a": 21,
+      "territory_b": 19
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 138,
+    "fields": {
+      "territory_a": 19,
+      "territory_b": 21
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 139,
+    "fields": {
+      "territory_a": 18,
+      "territory_b": 15
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 140,
+    "fields": {
+      "territory_a": 15,
+      "territory_b": 18
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 141,
+    "fields": {
+      "territory_a": 18,
+      "territory_b": 20
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 142,
+    "fields": {
+      "territory_a": 20,
+      "territory_b": 18
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 143,
+    "fields": {
+      "territory_a": 18,
+      "territory_b": 16
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 144,
+    "fields": {
+      "territory_a": 16,
+      "territory_b": 18
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 145,
+    "fields": {
+      "territory_a": 18,
+      "territory_b": 19
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 146,
+    "fields": {
+      "territory_a": 19,
+      "territory_b": 18
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 147,
+    "fields": {
+      "territory_a": 2,
+      "territory_b": 5
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 148,
+    "fields": {
+      "territory_a": 5,
+      "territory_b": 2
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 149,
+    "fields": {
+      "territory_a": 5,
+      "territory_b": 6
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 150,
+    "fields": {
+      "territory_a": 6,
+      "territory_b": 5
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 151,
+    "fields": {
+      "territory_a": 5,
+      "territory_b": 7
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 152,
+    "fields": {
+      "territory_a": 7,
+      "territory_b": 5
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 153,
+    "fields": {
+      "territory_a": 11,
+      "territory_b": 10
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 154,
+    "fields": {
+      "territory_a": 10,
+      "territory_b": 11
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 155,
+    "fields": {
+      "territory_a": 15,
+      "territory_b": 16
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 156,
+    "fields": {
+      "territory_a": 16,
+      "territory_b": 15
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 157,
+    "fields": {
+      "territory_a": 28,
+      "territory_b": 27
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 158,
+    "fields": {
+      "territory_a": 27,
+      "territory_b": 28
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 159,
+    "fields": {
+      "territory_a": 28,
+      "territory_b": 29
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 160,
+    "fields": {
+      "territory_a": 29,
+      "territory_b": 28
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 161,
+    "fields": {
+      "territory_a": 20,
+      "territory_b": 16
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 162,
+    "fields": {
+      "territory_a": 16,
+      "territory_b": 20
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 163,
+    "fields": {
+      "territory_a": 20,
+      "territory_b": 19
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 164,
+    "fields": {
+      "territory_a": 19,
+      "territory_b": 20
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 165,
+    "fields": {
+      "territory_a": 16,
+      "territory_b": 27
+    }
+  },
+  {
+    "model": "GameCore.territoryadjacency",
+    "pk": 166,
+    "fields": {
+      "territory_a": 27,
+      "territory_b": 16
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 1,
+    "fields": {
+      "territory": 1,
+      "tipo_simbolo": "FANTE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 2,
+    "fields": {
+      "territory": 2,
+      "tipo_simbolo": "CANNONE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 3,
+    "fields": {
+      "territory": 3,
+      "tipo_simbolo": "CAVALIERE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 4,
+    "fields": {
+      "territory": 4,
+      "tipo_simbolo": "FANTE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 5,
+    "fields": {
+      "territory": 5,
+      "tipo_simbolo": "CAVALIERE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 6,
+    "fields": {
+      "territory": 6,
+      "tipo_simbolo": "CANNONE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 7,
+    "fields": {
+      "territory": 7,
+      "tipo_simbolo": "FANTE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 8,
+    "fields": {
+      "territory": 8,
+      "tipo_simbolo": "CANNONE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 9,
+    "fields": {
+      "territory": 9,
+      "tipo_simbolo": "CAVALIERE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 10,
+    "fields": {
+      "territory": 10,
+      "tipo_simbolo": "CANNONE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 11,
+    "fields": {
+      "territory": 11,
+      "tipo_simbolo": "CAVALIERE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 12,
+    "fields": {
+      "territory": 12,
+      "tipo_simbolo": "CANNONE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 13,
+    "fields": {
+      "territory": 13,
+      "tipo_simbolo": "FANTE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 14,
+    "fields": {
+      "territory": 14,
+      "tipo_simbolo": "FANTE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 15,
+    "fields": {
+      "territory": 15,
+      "tipo_simbolo": "CANNONE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 16,
+    "fields": {
+      "territory": 16,
+      "tipo_simbolo": "CANNONE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 17,
+    "fields": {
+      "territory": 17,
+      "tipo_simbolo": "CAVALIERE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 18,
+    "fields": {
+      "territory": 18,
+      "tipo_simbolo": "CAVALIERE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 19,
+    "fields": {
+      "territory": 19,
+      "tipo_simbolo": "FANTE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 20,
+    "fields": {
+      "territory": 20,
+      "tipo_simbolo": "CAVALIERE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 21,
+    "fields": {
+      "territory": 21,
+      "tipo_simbolo": "FANTE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 22,
+    "fields": {
+      "territory": 22,
+      "tipo_simbolo": "FANTE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 23,
+    "fields": {
+      "territory": 23,
+      "tipo_simbolo": "CANNONE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 24,
+    "fields": {
+      "territory": 24,
+      "tipo_simbolo": "CAVALIERE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 25,
+    "fields": {
+      "territory": 25,
+      "tipo_simbolo": "CANNONE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 26,
+    "fields": {
+      "territory": 26,
+      "tipo_simbolo": "FANTE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 27,
+    "fields": {
+      "territory": 27,
+      "tipo_simbolo": "CAVALIERE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 28,
+    "fields": {
+      "territory": 28,
+      "tipo_simbolo": "CANNONE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 29,
+    "fields": {
+      "territory": 29,
+      "tipo_simbolo": "CAVALIERE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 30,
+    "fields": {
+      "territory": 30,
+      "tipo_simbolo": "CAVALIERE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 31,
+    "fields": {
+      "territory": 31,
+      "tipo_simbolo": "FANTE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 32,
+    "fields": {
+      "territory": 32,
+      "tipo_simbolo": "CANNONE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 33,
+    "fields": {
+      "territory": 33,
+      "tipo_simbolo": "FANTE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 34,
+    "fields": {
+      "territory": 34,
+      "tipo_simbolo": "FANTE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 35,
+    "fields": {
+      "territory": 35,
+      "tipo_simbolo": "CAVALIERE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 36,
+    "fields": {
+      "territory": 36,
+      "tipo_simbolo": "CANNONE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 37,
+    "fields": {
+      "territory": 37,
+      "tipo_simbolo": "FANTE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 38,
+    "fields": {
+      "territory": 38,
+      "tipo_simbolo": "CANNONE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 39,
+    "fields": {
+      "territory": 39,
+      "tipo_simbolo": "CAVALIERE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 40,
+    "fields": {
+      "territory": 40,
+      "tipo_simbolo": "CAVALIERE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 41,
+    "fields": {
+      "territory": 41,
+      "tipo_simbolo": "CANNONE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 42,
+    "fields": {
+      "territory": 42,
+      "tipo_simbolo": "FANTE"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 43,
+    "fields": {
+      "territory": null,
+      "tipo_simbolo": "JOLLY"
+    }
+  },
+  {
+    "model": "GameCore.card",
+    "pk": 44,
+    "fields": {
+      "territory": null,
+      "tipo_simbolo": "JOLLY"
+    }
+  },
+  {
+    "model": "GameCore.secretmission",
+    "pk": 1,
+    "fields": {
+      "codice": "M_NA_AF",
+      "descrizione": "Conquista la totalita del Nord America e dell'Africa.",
+      "tipo_obiettivo": "CONQUISTA_CONTINENTI",
+      "parametri_json": {
+        "continents": [
+          "Nord America",
+          "Africa"
+        ]
+      }
+    }
+  },
+  {
+    "model": "GameCore.secretmission",
+    "pk": 2,
+    "fields": {
+      "codice": "M_NA_OC",
+      "descrizione": "Conquista la totalita del Nord America e dell'Oceania.",
+      "tipo_obiettivo": "CONQUISTA_CONTINENTI",
+      "parametri_json": {
+        "continents": [
+          "Nord America",
+          "Oceania"
+        ]
+      }
+    }
+  },
+  {
+    "model": "GameCore.secretmission",
+    "pk": 3,
+    "fields": {
+      "codice": "M_AS_SA",
+      "descrizione": "Conquista la totalita dell'Asia e del Sud America.",
+      "tipo_obiettivo": "CONQUISTA_CONTINENTI",
+      "parametri_json": {
+        "continents": [
+          "Asia",
+          "Sud America"
+        ]
+      }
+    }
+  },
+  {
+    "model": "GameCore.secretmission",
+    "pk": 4,
+    "fields": {
+      "codice": "M_AS_AF",
+      "descrizione": "Conquista la totalita dell'Asia e dell'Africa.",
+      "tipo_obiettivo": "CONQUISTA_CONTINENTI",
+      "parametri_json": {
+        "continents": [
+          "Asia",
+          "Africa"
+        ]
+      }
+    }
+  },
+  {
+    "model": "GameCore.secretmission",
+    "pk": 5,
+    "fields": {
+      "codice": "M_EU_SA_1",
+      "descrizione": "Conquista l'Europa, il Sud America e un terzo continente a tua scelta.",
+      "tipo_obiettivo": "CONQUISTA_CONTINENTI",
+      "parametri_json": {
+        "continents": [
+          "Europa",
+          "Sud America"
+        ],
+        "extra_continents": 1
+      }
+    }
+  },
+  {
+    "model": "GameCore.secretmission",
+    "pk": 6,
+    "fields": {
+      "codice": "M_EU_OC_1",
+      "descrizione": "Conquista l'Europa, l'Oceania e un terzo continente a tua scelta.",
+      "tipo_obiettivo": "CONQUISTA_CONTINENTI",
+      "parametri_json": {
+        "continents": [
+          "Europa",
+          "Oceania"
+        ],
+        "extra_continents": 1
+      }
+    }
+  },
+  {
+    "model": "GameCore.secretmission",
+    "pk": 7,
+    "fields": {
+      "codice": "M_24_TERR",
+      "descrizione": "Conquista almeno 24 territori a tua scelta.",
+      "tipo_obiettivo": "CONQUISTA_TERRITORI",
+      "parametri_json": {
+        "min_territories": 24,
+        "min_troops_per_territory": 1
+      }
+    }
+  },
+  {
+    "model": "GameCore.secretmission",
+    "pk": 8,
+    "fields": {
+      "codice": "M_18_TERR_2",
+      "descrizione": "Conquista almeno 18 territori presidandoli con almeno 2 armate ciascuno.",
+      "tipo_obiettivo": "CONQUISTA_TERRITORI",
+      "parametri_json": {
+        "min_territories": 18,
+        "min_troops_per_territory": 2
+      }
+    }
+  },
+  {
+    "model": "GameCore.secretmission",
+    "pk": 9,
+    "fields": {
+      "codice": "M_DESTROY_ROSSO",
+      "descrizione": "Distruggi completamente le armate Rosse (o conquista 24 territori se sono le tue o non in gioco).",
+      "tipo_obiettivo": "DISTRUGGI_ARMATA",
+      "parametri_json": {
+        "target_color": "ROSSO",
+        "fallback_territories": 24
+      }
+    }
+  },
+  {
+    "model": "GameCore.secretmission",
+    "pk": 10,
+    "fields": {
+      "codice": "M_DESTROY_BLU",
+      "descrizione": "Distruggi completamente le armate Blu (o conquista 24 territori se sono le tue o non in gioco).",
+      "tipo_obiettivo": "DISTRUGGI_ARMATA",
+      "parametri_json": {
+        "target_color": "BLU",
+        "fallback_territories": 24
+      }
+    }
+  },
+  {
+    "model": "GameCore.secretmission",
+    "pk": 11,
+    "fields": {
+      "codice": "M_DESTROY_VERDE",
+      "descrizione": "Distruggi completamente le armate Verdi (o conquista 24 territori se sono le tue o non in gioco).",
+      "tipo_obiettivo": "DISTRUGGI_ARMATA",
+      "parametri_json": {
+        "target_color": "VERDE",
+        "fallback_territories": 24
+      }
+    }
+  },
+  {
+    "model": "GameCore.secretmission",
+    "pk": 12,
+    "fields": {
+      "codice": "M_DESTROY_GIALLO",
+      "descrizione": "Distruggi completamente le armate Gialle (o conquista 24 territori se sono le tue o non in gioco).",
+      "tipo_obiettivo": "DISTRUGGI_ARMATA",
+      "parametri_json": {
+        "target_color": "GIALLO",
+        "fallback_territories": 24
+      }
+    }
+  }
+]

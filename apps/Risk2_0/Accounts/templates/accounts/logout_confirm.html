@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Logout — Risiko Web 2.0{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 420px; margin: 1.5rem auto; text-align: center;">
+    <div class="card-header">
+        <h2>Conferma Logout</h2>
+    </div>
+    <p>Vuoi uscire dal tuo account <strong>{{ request.user.username }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Conferma Logout</button>
+        <a href="{% url 'accounts:profile' %}" class="btn">Annulla</a>
+    </form>
+</div>
+{% endblock %}

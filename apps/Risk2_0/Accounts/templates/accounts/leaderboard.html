@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Classifica — Risiko Web 2.0{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>Classifica Giocatori</h2>
+        {% if request.user.is_authenticated %}
+            <a href="{% url 'accounts:profile' %}" class="btn btn-sm">Il mio profilo</a>
+        {% endif %}
+    </div>
+
+    {% if profiles %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Giocatore</th>
+                    <th>Rango</th>
+                    <th>LP</th>
+                    <th>Vittorie</th>
+                    <th>Sconfitte</th>
+                    <th>Win Rate</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in profiles %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td><strong>{{ p.user.username }}</strong></td>
+                        <td>{% if p.rank_tier %}{{ p.rank_tier.nome_rango }}{% else %}Recluta{% endif %}</td>
+                        <td><strong>{{ p.lp_points }}</strong></td>
+                        <td>{{ p.wins }}</td>
+                        <td>{{ p.losses }}</td>
+                        <td>{{ p.win_rate }}%</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="color: var(--text-muted);">Nessun giocatore registrato.</p>
+    {% endif %}
+</div>
+{% endblock %}

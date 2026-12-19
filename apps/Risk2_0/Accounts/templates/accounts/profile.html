@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Profilo — {{ request.user.username }}{% endblock %}
+
+{% block content %}
+<div class="grid-2">
+    <section class="card">
+        <div class="card-header">
+            <h2>Profilo: {{ request.user.username }}</h2>
+            <a href="{% url 'accounts:leaderboard' %}" class="btn btn-sm">Classifica</a>
+        </div>
+
+        <p><strong>Email:</strong> {{ request.user.email|default:"Non impostata" }}</p>
+        <p><strong>Avatar:</strong> <code>{{ profile.avatar_icon }}</code></p>
+        <p>
+            <strong>Rango:</strong>
+            {% if profile.rank_tier %}
+                {{ profile.rank_tier.nome_rango }} (Grado {{ profile.rank_tier.ordine_grado }})
+            {% else %}
+                Recluta
+            {% endif %}
+        </p>
+
+        <table class="table" style="margin-top: 0.75rem;">
+            <tbody>
+                <tr>
+                    <th>Punti LP</th>
+                    <td><strong>{{ profile.lp_points }}</strong></td>
+                </tr>
+                <tr>
+                    <th>Partite giocate</th>
+                    <td>{{ profile.matches_played }}</td>
+                </tr>
+                <tr>
+                    <th>Vittorie / Sconfitte</th>
+                    <td>{{ profile.wins }} / {{ profile.losses }} ({{ profile.win_rate }}%)</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <div class="card-header">
+            <h2>Sicurezza &amp; 2FA (TOTP)</h2>
+        </div>
+
+        {% if profile.totp_enabled %}
+            <div class="msg msg-success">
+                <strong>2FA Attiva</strong>
+                {% if profile.totp_confirmed_at %}
+                    dal {{ profile.totp_confirmed_at|date:"d/m/Y H:i" }}
+                {% endif %}
+            </div>
+            <p>
+                Codici di backup rimanenti: <strong>{{ profile.remaining_backup_codes_count }}</strong>
+            </p>
+            <div class="form-inline" style="margin-top: 0.75rem;">
+                <a href="{% url 'accounts:backup_codes' %}" class="btn btn-secondary">Rigenera codici di backup</a>
+                <a href="{% url 'accounts:disable_2fa' %}" class="btn btn-danger">Disattiva 2FA</a>
+            </div>
+        {% else %}
+            <div class="msg msg-warning">
+                <strong>2FA non attiva.</strong> Proteggi il tuo account con un'app Authenticator (RFC 6238 TOTP).
+            </div>
+            <a href="{% url 'accounts:setup_2fa' %}" class="btn btn-primary">Attiva 2FA</a>
+        {% endif %}
+
+        <hr style="margin: 1.25rem 0; border: none; border-top: 1px solid var(--border-color);">
+
+        <h3>Modifica dati profilo</h3>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <div class="msg msg-error" style="margin-top: 0.3rem;">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Salva modifiche</button>
+        </form>
+    </section>
+</div>
+
+<section class="card">
+    <div class="card-header">
+        <h2>Ultime partite</h2>
+    </div>
+    {% if recent_matches %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Esito</th>
+                    <th>Delta LP</th>
+                    <th>Territori finali</th>
+                    <th>Durata (s)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for match in recent_matches %}
+                    <tr>
+                        <td>{{ match.recorded_at|date:"d/m/Y H:i" }}</td>
+                        <td><strong>{{ match.get_esito_display }}</strong></td>
+                        <td>{% if match.delta_lp >= 0 %}+{% endif %}{{ match.delta_lp }}</td>
+                        <td>{{ match.territori_finali }}</td>
+                        <td>{{ match.durata_secondi }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="color: var(--text-muted);">Nessuna partita completata ancora.</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -164,6 +164,8 @@ class GameSession(models.Model):
         related_name='active_turn_sessions',
     )
     numero_turno = models.PositiveIntegerField(default=1)
+    conquered_this_turn = models.BooleanField(default=False)
+    action_log = models.JSONField(default=list, blank=True)
     winner = models.ForeignKey(
         'GamePlayer',
         on_delete=models.SET_NULL,
@@ -242,6 +244,13 @@ class GamePlayer(models.Model):
         related_name='assigned_players',
     )
     is_eliminated = models.BooleanField(default=False)
+    eliminated_by = models.ForeignKey(
+        'self',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='eliminations',
+    )
     ordine_turno = models.PositiveSmallIntegerField()
 
     class Meta:

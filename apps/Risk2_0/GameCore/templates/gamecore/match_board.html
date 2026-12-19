@@ -1,0 +1,420 @@
+{% extends "base.html" %}
+
+{% block title %}Partita Risiko #{{ session.numero_turno }} &mdash; Risiko Web 2.0{% endblock %}
+
+{% block content %}
+{# --- Banner Vittoria --- #}
+{% if session.stato == 'TERMINATA' %}
+<section class="victory-banner" aria-label="Partita terminata">
+    <h2>Partita Terminata!</h2>
+    {% if session.winner %}
+        <p>
+            Vincitore:
+            <span class="color-dot color-{{ session.winner.colore_armata|lower }}"></span>
+            <strong>{{ session.winner }}</strong>
+            al turno {{ session.numero_turno }}.
+        </p>
+    {% else %}
+        <p>La partita &egrave; terminata al turno {{ session.numero_turno }}.</p>
+    {% endif %}
+    <p><a href="{% url 'lobby:home' %}" class="btn btn-primary">Torna alla Lobby</a></p>
+</section>
+{% endif %}
+
+{# --- HUD Superiore --- #}
+<section class="hud-bar" aria-label="Stato partita">
+    <div class="hud-stats">
+        <span><strong>Turno:</strong> {{ session.numero_turno }}</span>
+        <span><strong>Modalit&agrave;:</strong> {{ session.get_modalita_display }}</span>
+        <span><strong>Stato:</strong> <span class="badge">{{ session.get_stato_display }}</span></span>
+        <span>
+            <strong>Fase:</strong>
+            <span class="badge badge-active">
+                {% if session.stato == 'SETUP' %}
+                    Setup Iniziale (max 3 armate)
+                {% else %}
+                    {{ session.get_fase_turno_display }}
+                {% endif %}
+            </span>
+        </span>
+        {% if current_player %}
+            <span>
+                <strong>Giocatore di turno:</strong>
+                <span class="color-dot color-{{ current_player.colore_armata|lower }}"></span>
+                {{ current_player }}
+                {% if current_player.armate_riserva > 0 %}
+                    (Riserva: <strong>{{ current_player.armate_riserva }}</strong>)
+                {% endif %}
+            </span>
+        {% endif %}
+    </div>
+    <div class="form-inline">
+        {% if session.stato != 'TERMINATA' and current_player and current_player.is_bot %}
+            <form method="post" action="{% url 'gamecore:run_ai' session.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="mode" value="single">
+                <button type="submit" class="btn btn-primary btn-sm">Esegui 1 Turno IA</button>
+            </form>
+            <form method="post" action="{% url 'gamecore:run_ai' session.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="mode" value="all">
+                <button type="submit" class="btn btn-success btn-sm">Esegui Turni IA fino al mio turno</button>
+            </form>
+        {% endif %}
+        <a href="{% url 'gamecore:match_board' session.id %}" class="btn btn-sm">Aggiorna</a>
+        <a href="{% url 'lobby:home' %}" class="btn btn-sm">Lobby</a>
+    </div>
+</section>
+
+{# --- Layout Principale: Mappa SVG a sinistra, Controlli a destra --- #}
+<div class="board-layout">
+    {# Colonna Sinistra: Mappa SVG + Legenda + Log #}
+    <div>
+        <section class="card">
+            <div class="card-header">
+                <h3>Mappa del Mondo (42 Territori)</h3>
+                <span class="muted">Clicca un territorio sulla mappa per selezionarlo nei form.</span>
+            </div>
+            <div class="world-map-wrap">
+                {% include "gamecore/_world_map.svg" %}
+            </div>
+            <div class="continent-legend">
+                <strong>Bonus Continenti:</strong>
+                {% for cont in continents %}
+                    <span>{{ cont.nome }} (+{{ cont.bonus_armate }})</span>
+                {% endfor %}
+            </div>
+        </section>
+
+        {# Log Battaglie & Cronologia Turni #}
+        <section class="card">
+            <div class="card-header">
+                <h3>Cronologia &amp; Log Battaglie</h3>
+            </div>
+            {% if action_log %}
+                <ol class="battle-log">
+                    {% for entry in action_log %}
+                        <li>
+                            <strong>[T{{ entry.turn }} &middot; {{ entry.phase }}]</strong>
+                            {% if entry.color %}
+                                <span class="color-dot color-{{ entry.color|lower }}"></span>
+                            {% endif %}
+                            <strong>{{ entry.player }}</strong>: {{ entry.message }}
+                        </li>
+                    {% endfor %}
+                </ol>
+            {% else %}
+                <p class="muted">Nessuna azione registrata in questa sessione.</p>
+            {% endif %}
+        </section>
+    </div>
+
+    {# Colonna Destra: Territorio Selezionato + Azioni + Missione + Carte + Giocatori + Chat #}
+    <aside>
+        {# Territorio selezionato #}
+        {% if selected_state %}
+        <section class="card">
+            <div class="card-header">
+                <h4>Territorio Selezionato</h4>
+                <a href="{% url 'gamecore:match_board' session.id %}" class="btn btn-sm">Deseleziona</a>
+            </div>
+            <p>
+                <strong>{{ selected_state.territory.nome }}</strong>
+                <span class="muted">({{ selected_state.territory.continent.nome }})</span><br>
+                Proprietario:
+                <span class="color-dot color-{{ selected_state.owner_player.colore_armata|lower }}"></span>
+                {{ selected_state.owner_player }}<br>
+                Armate presenti: <strong>{{ selected_state.armate_presenti }}</strong>
+            </p>
+            {% if selected_neighbors %}
+                <p class="muted" style="margin-bottom:0.3rem;">Confina con:</p>
+                <div class="form-inline">
+                    {% for n in selected_neighbors %}
+                        <span class="form-inline" style="gap:0.25rem;">
+                            <a href="?selected={{ selected_state.territory.codice_svg }}&amp;target={{ n.territory.codice_svg }}"
+                               class="btn btn-sm">
+                                <span class="color-dot color-{{ n.owner_player.colore_armata|lower }}"></span>
+                                {{ n.territory.nome }} ({{ n.armate_presenti }})
+                            </a>
+                            <a href="?selected={{ n.territory.codice_svg }}"
+                               class="btn btn-sm btn-secondary"
+                               title="Seleziona {{ n.territory.nome }} come origine">
+                                Usa come origine
+                            </a>
+                        </span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </section>
+        {% endif %}
+
+        {# Pannello Azioni Giocatore #}
+        <section class="card">
+            <div class="card-header">
+                <h3>Azioni Turno</h3>
+                {% if human_player %}
+                    <span class="badge">
+                        <span class="color-dot color-{{ human_player.colore_armata|lower }}"></span>
+                        Tu ({{ human_player.colore_armata }})
+                    </span>
+                {% endif %}
+            </div>
+
+            {% if session.stato == 'TERMINATA' %}
+                <p class="muted">La partita &egrave; conclusa.</p>
+            {% elif current_player and current_player.is_bot %}
+                <p>
+                    &Egrave; il turno del bot <strong>{{ current_player }}</strong>.
+                    Premi uno dei pulsanti per farlo giocare.
+                </p>
+                <div class="form-inline">
+                    <form method="post" action="{% url 'gamecore:run_ai' session.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="mode" value="single">
+                        <button type="submit" class="btn btn-primary">Esegui Turno Bot</button>
+                    </form>
+                    <form method="post" action="{% url 'gamecore:run_ai' session.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="mode" value="all">
+                        <button type="submit" class="btn btn-success">Avanza tutti i Bot</button>
+                    </form>
+                </div>
+            {% elif not can_act %}
+                <p class="muted">
+                    {% if not user.is_authenticated %}
+                        Effettua il <a href="{% url 'accounts:login' %}">login</a> per giocare il tuo turno.
+                    {% else %}
+                        In attesa del turno di <strong>{{ current_player }}</strong>.
+                    {% endif %}
+                </p>
+            {% else %}
+                {# --- FASE SETUP o RINFORZO --- #}
+                {% if session.stato == 'SETUP' or session.fase_turno == 'RINFORZO' %}
+                    <p>Armate da posizionare: <strong>{{ current_player.armate_riserva }}</strong></p>
+
+                    {% if must_trade_cards %}
+                        <p class="msg msg-warning">Hai 5 o pi&ugrave; carte: devi scambiare un tris prima di continuare.</p>
+                    {% endif %}
+
+                    {% if current_player.armate_riserva > 0 %}
+                    <form method="post" action="{% url 'gamecore:reinforce' session.id %}">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="reinforce-territory">Territorio</label>
+                            <select id="reinforce-territory" name="territory_code" required>
+                                {% for ts in own_territories %}
+                                    <option value="{{ ts.territory.codice_svg }}"
+                                            {% if selected_code == ts.territory.codice_svg %}selected{% endif %}>
+                                        {{ ts.territory.nome }} ({{ ts.armate_presenti }} armate)
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reinforce-amount">Armate da aggiungere (max {{ max_deploy_amount }})</label>
+                            <input id="reinforce-amount" type="number" name="amount"
+                                   min="1" max="{{ max_deploy_amount }}" value="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Posiziona Rinforzi</button>
+                    </form>
+                    {% else %}
+                    <form method="post" action="{% url 'gamecore:end_phase' session.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-success btn-block">Passa alla Fase Attacco &rarr;</button>
+                    </form>
+                    {% endif %}
+
+                    {# Scambio carte in fase Rinforzo #}
+                    {% if session.stato == 'IN_CORSO' and player_cards|length >= 3 %}
+                    <hr>
+                    <h4>Scambia Tris di Carte</h4>
+                    <form method="post" action="{% url 'gamecore:trade_cards' session.id %}">
+                        {% csrf_token %}
+                        <div class="card-hand">
+                            {% for pc in player_cards %}
+                                <label class="risk-card">
+                                    <input type="checkbox" name="card_ids" value="{{ pc.card_id }}">
+                                    <span>{{ pc.card }}</span>
+                                </label>
+                            {% endfor %}
+                        </div>
+                        <button type="submit" class="btn btn-sm btn-secondary">Scambia 3 Carte Selezionate</button>
+                    </form>
+                    {% endif %}
+
+                {# --- FASE ATTACCO --- #}
+                {% elif session.fase_turno == 'ATTACCO' %}
+                    <form method="post" action="{% url 'gamecore:attack' session.id %}">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="attack-from">Da Territorio (min. 2 armate)</label>
+                            <select id="attack-from" name="from_code" required>
+                                {% for ts in attackable_sources %}
+                                    <option value="{{ ts.territory.codice_svg }}"
+                                            {% if selected_code == ts.territory.codice_svg %}selected{% endif %}>
+                                        {{ ts.territory.nome }} ({{ ts.armate_presenti }} armate)
+                                    </option>
+                                {% empty %}
+                                    <option value="">Nessun territorio pu&ograve; attaccare</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="attack-to">Bersaglio Nemico Adiacente</label>
+                            <select id="attack-to" name="to_code" required>
+                                {% for ts in attack_targets %}
+                                    <option value="{{ ts.territory.codice_svg }}"
+                                            {% if target_code == ts.territory.codice_svg %}selected{% endif %}>
+                                        {{ ts.territory.nome }} ({{ ts.owner_player.colore_armata }} - {{ ts.armate_presenti }} armate)
+                                    </option>
+                                {% empty %}
+                                    <option value="">Seleziona un territorio con vicini nemici</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="attack-dice">Dadi Attaccante (1-3)</label>
+                            <select id="attack-dice" name="num_dice">
+                                <option value="" {% if not selected_is_attack_source %}selected{% endif %}>Auto (max dadi consentiti: 1-3)</option>
+                                <option value="3" {% if selected_is_attack_source and max_attack_dice == 3 %}selected{% endif %}>3 dadi (richiede 4+ armate)</option>
+                                <option value="2" {% if selected_is_attack_source and max_attack_dice == 2 %}selected{% endif %}>2 dadi (richiede 3+ armate)</option>
+                                <option value="1" {% if selected_is_attack_source and max_attack_dice == 1 %}selected{% endif %}>1 dado (richiede 2+ armate)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="attack-move-troops">Armate da avanzare se conquisti (opzionale)</label>
+                            <input id="attack-move-troops" type="number" name="move_troops"
+                                   min="1" placeholder="Auto (solo dadi sopravvissuti)">
+                        </div>
+                        <button type="submit" class="btn btn-danger btn-block" {% if not attackable_sources %}disabled{% endif %}>
+                            Lancia Attacco
+                        </button>
+                    </form>
+                    <hr>
+                    <form method="post" action="{% url 'gamecore:end_phase' session.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-success btn-block">Termina Attacchi &rarr; Spostamento</button>
+                    </form>
+
+                {# --- FASE SPOSTAMENTO --- #}
+                {% elif session.fase_turno == 'SPOSTAMENTO' %}
+                    <form method="post" action="{% url 'gamecore:fortify' session.id %}">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="fortify-from">Da Territorio (min. 2 armate)</label>
+                            <select id="fortify-from" name="from_code" required>
+                                {% for ts in fortify_sources %}
+                                    <option value="{{ ts.territory.codice_svg }}"
+                                            {% if selected_code == ts.territory.codice_svg %}selected{% endif %}>
+                                        {{ ts.territory.nome }} ({{ ts.armate_presenti }} armate)
+                                    </option>
+                                {% empty %}
+                                    <option value="">Nessun territorio spostabile</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="fortify-to">Verso Territorio Alleato Connesso</label>
+                            <select id="fortify-to" name="to_code" required>
+                                {% for ts in fortify_targets %}
+                                    <option value="{{ ts.territory.codice_svg }}"
+                                            {% if target_code == ts.territory.codice_svg %}selected{% endif %}>
+                                        {{ ts.territory.nome }} ({{ ts.armate_presenti }} armate)
+                                    </option>
+                                {% empty %}
+                                    <option value="">Seleziona un territorio con territori alleati connessi</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="fortify-amount">Armate da spostare</label>
+                            <input id="fortify-amount" type="number" name="amount" min="1" value="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block" {% if not fortify_sources %}disabled{% endif %}>
+                            Sposta Armate
+                        </button>
+                    </form>
+                    <hr>
+                    <form method="post" action="{% url 'gamecore:end_phase' session.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="end_turn">
+                        <button type="submit" class="btn btn-success btn-block">Termina Turno &rarr;</button>
+                    </form>
+                {% endif %}
+            {% endif %}
+        </section>
+
+        {# Missione Segreta del Giocatore Umano #}
+        {% if human_player and human_player.missione_segreta %}
+        <section class="card">
+            <h4>La tua Missione Segreta</h4>
+            <p><strong>{{ human_player.missione_segreta.codice }}</strong>: {{ human_player.missione_segreta.descrizione }}</p>
+        </section>
+        {% endif %}
+
+        {# Carte in Mano #}
+        {% if human_player %}
+        <section class="card">
+            <div class="card-header">
+                <h4>Le tue Carte ({{ player_cards|length }})</h4>
+            </div>
+            {% if player_cards %}
+                <div class="card-hand">
+                    {% for pc in player_cards %}
+                        <span class="risk-card">{{ pc.card }}</span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="muted">Nessuna carta in mano.</p>
+            {% endif %}
+        </section>
+        {% endif %}
+
+        {# Lista Giocatori #}
+        <section class="card">
+            <div class="card-header">
+                <h4>Giocatori</h4>
+            </div>
+            <ul class="player-list">
+                {% for p in player_summaries %}
+                    <li class="{% if current_player and p.player.id == current_player.id %}is-current-turn{% endif %}">
+                        <span>
+                            <span class="color-dot color-{{ p.player.colore_armata|lower }}"></span>
+                            {{ p.player }}
+                            {% if p.player.is_eliminated %}
+                                <span class="badge badge-eliminated">Eliminato</span>
+                            {% elif current_player and p.player.id == current_player.id %}
+                                <span class="badge badge-active">Turno</span>
+                            {% endif %}
+                        </span>
+                        <span class="muted">{{ p.territory_count }} terr. / {{ p.total_troops }} arm.</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        {# Chat Partita #}
+        <section class="card">
+            <div class="card-header">
+                <h4>Chat Partita</h4>
+            </div>
+            {% if chat_messages %}
+                <ul class="battle-log" style="list-style:none; padding-left:0; margin-bottom:0.75rem;">
+                    {% for cm in chat_messages %}
+                        <li><strong>{{ cm.sender_user.username }}:</strong> {{ cm.testo }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="muted">Nessun messaggio.</p>
+            {% endif %}
+            {% if user.is_authenticated %}
+            <form method="post" action="{% url 'gamecore:chat' session.id %}" class="form-inline">
+                {% csrf_token %}
+                <input type="text" name="testo" placeholder="Scrivi in chat..." required style="flex:1; padding:0.35rem 0.5rem; border:1px solid var(--border-color); border-radius:var(--radius);">
+                <button type="submit" class="btn btn-sm btn-primary">Invia</button>
+            </form>
+            {% endif %}
+        </section>
+    </aside>
+</div>
+{% endblock %}

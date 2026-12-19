@@ -1,3 +1,5 @@
+import secrets
+import string
 import uuid
 
 from django.conf import settings
@@ -71,6 +73,53 @@ class Lobby(models.Model):
     def __str__(self):
         return f'{self.nome_stanza} [{self.codice_entrata}] ({self.stato})'
 
+    @classmethod
+    def generate_join_code(cls, length: int = 6) -> str:
+        alphabet = string.ascii_uppercase + string.digits
+        for _ in range(50):
+            code = ''.join(secrets.choice(alphabet) for _ in range(length))
+            if not cls.objects.filter(codice_entrata=code).exists():
+                return code
+        return uuid.uuid4().hex[:length].upper()
+
+    def available_colors(self) -> list[str]:
+        used = set(
+            self.participants.exclude(colore_armata__isnull=True)
+            .exclude(colore_armata='')
+            .values_list('colore_armata', flat=True)
+        )
+        return [c for c, _ in LobbyParticipant.ColoreArmata.choices if c not in used]
+
+    def next_available_color(self) -> str | None:
+        colors = self.available_colors()
+        return colors[0] if colors else None
+
+    @property
+    def participant_count(self) -> int:
+        return self.participants.count()
+
+    @property
+    def is_full(self) -> bool:
+        return self.participants.count() >= self.max_giocatori
+
+    def can_start(self) -> bool:
+        if self.stato not in (self.Stato.IN_ATTESA, self.Stato.PIENA):
+            return False
+        total = self.participants.count()
+        humans = self.participants.filter(is_bot=False).count()
+        if total < 2 or humans < 1:
+            return False
+        return not self.participants.filter(is_bot=False, is_ready=False).exists()
+
+    def refresh_status(self, save: bool = True) -> None:
+        bot_count = self.participants.filter(is_bot=True).count()
+        total = self.participants.count()
+        self.num_bot = min(bot_count, max(0, self.max_giocatori - 1))
+        if self.stato in (self.Stato.IN_ATTESA, self.Stato.PIENA):
+            self.stato = self.Stato.PIENA if total >= self.max_giocatori else self.Stato.IN_ATTESA
+        if save:
+            self.save(update_fields=['num_bot', 'stato'])
+
 
 class LobbyParticipant(models.Model):
     class BotDifficulty(models.TextChoices):
@@ -135,6 +184,13 @@ class LobbyParticipant(models.Model):
                 name='chk_lobbyparticipant_bot_or_user',
             ),
         ]
+
+    @property
+    def display_name(self) -> str:
+        if self.is_bot:
+            diff = self.get_bot_difficulty_display() if self.bot_difficulty else 'Medio'
+            return f'AI Bot ({diff})'
+        return self.user.username if self.user else 'Unknown'
 
     def __str__(self):
         label = f'Bot ({self.bot_difficulty})' if self.is_bot else self.user.username

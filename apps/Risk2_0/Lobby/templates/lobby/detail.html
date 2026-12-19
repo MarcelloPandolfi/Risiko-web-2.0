@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lobby.nome_stanza }} — Lobby{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h1>{{ lobby.nome_stanza }}</h1>
+            <p class="muted" style="margin: 0;">
+                Codice entrata: <code><strong>{{ lobby.codice_entrata }}</strong></code> &middot;
+                Host: <strong>{{ lobby.host.username }}</strong> &middot;
+                Modalita: <strong>{{ lobby.get_modalita_display }}</strong> &middot;
+                Stato: <span class="badge {% if lobby.stato == 'IN_ATTESA' or lobby.stato == 'IN_CORSO' %}badge-active{% endif %}">{{ lobby.get_stato_display }}</span>
+            </p>
+        </div>
+        <a href="{% url 'lobby:home' %}" class="btn btn-sm">Tutte le Lobby</a>
+    </div>
+
+    {% if lobby.stato == 'IN_CORSO' and match_board_url %}
+    <div class="msg msg-success">
+        <strong>Partita in corso!</strong>
+        <a href="{{ match_board_url }}" class="btn btn-success btn-sm" style="margin-left: 0.75rem;">Entra nella Plancia di Gioco</a>
+    </div>
+    {% endif %}
+
+    <h2>Partecipanti ({{ participants|length }} / {{ lobby.max_giocatori }})</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Giocatore</th>
+                <th>Tipo</th>
+                <th>Colore Armata</th>
+                <th>Pronto</th>
+                {% if is_host and lobby.stato != 'IN_CORSO' and lobby.stato != 'CHIUSA' %}
+                    <th>Gestione</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in participants %}
+            <tr>
+                <td>
+                    <strong>{{ p.display_name }}</strong>
+                    {% if not p.is_bot and p.user_id == lobby.host_id %}
+                        <span class="badge">Host</span>
+                    {% endif %}
+                </td>
+                <td>{% if p.is_bot %}Bot AI{% else %}Umano{% endif %}</td>
+                <td>
+                    {% if p.colore_armata %}
+                        <span class="color-dot color-{{ p.colore_armata|lower }}"></span>
+                        {{ p.get_colore_armata_display }}
+                    {% else %}
+                        <span class="muted">Non scelto</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if p.is_ready %}
+                        <span class="badge badge-active">Pronto</span>
+                    {% else %}
+                        <span class="badge">In attesa</span>
+                    {% endif %}
+                </td>
+                {% if is_host and lobby.stato != 'IN_CORSO' and lobby.stato != 'CHIUSA' %}
+                <td>
+                    {% if p.is_bot %}
+                        <form method="post" action="{% url 'lobby:remove_bot' lobby_id=lobby.id participant_id=p.id %}" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm">Rimuovi Bot</button>
+                        </form>
+                    {% else %}
+                        <span class="muted">—</span>
+                    {% endif %}
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if lobby.stato != 'IN_CORSO' and lobby.stato != 'CHIUSA' %}
+<div class="grid-2">
+    <div class="card">
+        <h3>Azioni Giocatore</h3>
+        {% if can_join %}
+            <form method="post" action="{% url 'lobby:join' lobby_id=lobby.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary">Unisciti alla Stanza</button>
+            </form>
+        {% elif current_participant %}
+            <div class="form-inline" style="margin-bottom: 0.75rem;">
+                <form method="post" action="{% url 'lobby:ready' lobby_id=lobby.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn {% if current_participant.is_ready %}btn-secondary{% else %}btn-success{% endif %}">
+                        {% if current_participant.is_ready %}Segna Non Pronto{% else %}Segna Pronto{% endif %}
+                    </button>
+                </form>
+
+                <form method="post" action="{% url 'lobby:leave' lobby_id=lobby.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Esci dalla Stanza</button>
+                </form>
+            </div>
+
+            {% if available_colors %}
+            <form method="post" action="{% url 'lobby:ready' lobby_id=lobby.id %}" class="form-inline">
+                {% csrf_token %}
+                <label for="id_colore">Cambia colore:</label>
+                <select id="id_colore" name="colore_armata" style="padding: 0.35rem 0.5rem; border: 1px solid var(--border-color); border-radius: var(--radius);">
+                    {% for color in available_colors %}
+                        <option value="{{ color }}">{{ color }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-sm">Aggiorna</button>
+            </form>
+            {% endif %}
+        {% elif not user.is_authenticated %}
+            <p class="muted"><a href="/accounts/login/?next={% url 'lobby:detail' lobby_id=lobby.id %}">Accedi</a> per unirti alla stanza.</p>
+        {% else %}
+            <p class="muted">La stanza e piena.</p>
+        {% endif %}
+    </div>
+
+    {% if is_host %}
+    <div class="card">
+        <h3>Controlli Host</h3>
+        {% if can_add_bot %}
+        <form method="post" action="{% url 'lobby:add_bot' lobby_id=lobby.id %}" class="form-inline" style="margin-bottom: 0.85rem;">
+            {% csrf_token %}
+            <label for="id_bot_difficulty">Aggiungi Bot AI:</label>
+            {{ add_bot_form.bot_difficulty }}
+            <button type="submit" class="btn btn-primary btn-sm">+ Aggiungi Bot</button>
+        </form>
+        {% else %}
+            <p class="muted">Nessuno slot disponibile per nuovi Bot AI.</p>
+        {% endif %}
+
+        <div class="form-inline">
+            {% if can_start %}
+            <form method="post" action="{% url 'lobby:start' lobby_id=lobby.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success">Avvia Partita</button>
+            </form>
+            {% elif participants|length >= 2 %}
+                <span class="muted">Tutti i giocatori umani devono essere Pronti per avviare.</span>
+            {% else %}
+                <span class="muted">Servono almeno 2 partecipanti per avviare.</span>
+            {% endif %}
+
+            <form method="post" action="{% url 'lobby:close' lobby_id=lobby.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm">Chiudi Stanza</button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

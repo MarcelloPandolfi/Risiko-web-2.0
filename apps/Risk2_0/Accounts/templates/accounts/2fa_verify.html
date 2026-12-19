@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Verifica 2FA — Risiko Web 2.0{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 460px; margin: 1.5rem auto;">
+    <div class="card-header">
+        <h2>Verifica in due passaggi (2FA)</h2>
+    </div>
+
+    <p>
+        Account: <strong>{{ pending_username }}</strong><br>
+        Inserisci il codice TOTP a 6 cifre dalla tua app Authenticator oppure uno dei tuoi codici di backup.
+    </p>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}
+                    <div class="msg msg-error" style="margin-top: 0.3rem;">{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary btn-block">Verifica e accedi</button>
+    </form>
+
+    <p style="margin-top: 1rem; text-align: center;">
+        <a href="{% url 'accounts:login' %}">Torna al login</a>
+    </p>
+</div>
+{% endblock %}

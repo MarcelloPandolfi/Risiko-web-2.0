@@ -11,9 +11,20 @@ class RankTierAdmin(admin.ModelAdmin):
 
 @admin.register(UserProfile)
 class UserProfileAdmin(admin.ModelAdmin):
-    list_display = ('user', 'rank_tier', 'lp_points', 'wins', 'losses', 'matches_played', 'updated_at')
-    list_filter = ('rank_tier',)
+    list_display = (
+        'user',
+        'rank_tier',
+        'lp_points',
+        'wins',
+        'losses',
+        'matches_played',
+        'totp_enabled',
+        'updated_at',
+    )
+    list_filter = ('rank_tier', 'totp_enabled')
     search_fields = ('user__username', 'user__email')
+    readonly_fields = ('totp_confirmed_at', 'updated_at')
+    exclude = ('totp_secret', 'backup_codes_hashes')
 
 
 @admin.register(MatchResult)

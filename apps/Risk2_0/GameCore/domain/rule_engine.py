@@ -177,6 +177,8 @@ class AIBotPlayer(GamePlayer):
             raise RuntimeError(f"Nessuna euristica AI configurata per {self.display_name}")
 
         phase_name = session.current_phase.get_phase_name()
+        if phase_name == "SETUP":
+            return self.heuristic.choose_setup_deploy(session, self)
         if phase_name == "RINFORZO":
             return self.heuristic.choose_deploy(session, self)
         if phase_name == "ATTACCO":
@@ -294,7 +296,7 @@ class GameSession:
             if candidate.available_troops > 0:
                 self.active_player_index = candidate_idx
                 return candidate
-        raise RuntimeError("Neussun giopcatore ha truppe, Inizia la partita.")
+        raise RuntimeError("Nessun giocatore ha truppe disponibili, inizia la partita.")
 
 
     def check_victory(self, player: GamePlayer | None = None) -> GamePlayer | None:
@@ -321,9 +323,13 @@ class GameSession:
         if not was_setup and self.status == "IN_CORSO":
             winner = self.check_victory(acting_player)
             if winner is not None:
+                from GameCore.domain.states import FinishedPhaseState
+
                 self.status = "TERMINATA"
                 self.winner = winner
+                self.transition_to(FinishedPhaseState())
                 result.winner = winner
+                result.phase_changed = True
 
         return result
 

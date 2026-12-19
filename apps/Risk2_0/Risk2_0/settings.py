@@ -11,6 +11,8 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 import os
+import socket
+import sys
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -92,16 +94,48 @@ WSGI_APPLICATION = 'Risk2_0.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ.get('POSTGRES_DB', 'risk_web_db'),
-        'USER': os.environ.get('POSTGRES_USER', 'risk_user'),
-        'PASSWORD': os.environ.get('POSTGRES_PASSWORD', 'risk_local_dev_pw'),
-        'HOST': os.environ.get('POSTGRES_HOST', '127.0.0.1'),
-        'PORT': os.environ.get('POSTGRES_PORT', '5432'),
+def _postgres_is_reachable(host: str, port: str) -> bool:
+    try:
+        with socket.create_connection((host, int(port)), timeout=0.2):
+            return True
+    except (OSError, ValueError):
+        return False
+
+
+_PG_HOST = os.environ.get('POSTGRES_HOST', '127.0.0.1')
+_PG_PORT = os.environ.get('POSTGRES_PORT', '5432')
+_FORCE_SQLITE = os.environ.get('DJANGO_USE_SQLITE', '').lower() in ('true', '1', 'yes')
+_FORCE_POSTGRES = os.environ.get('DJANGO_USE_POSTGRES', '').lower() in ('true', '1', 'yes')
+_RUNNING_TESTS = (
+    'test' in sys.argv
+    and os.environ.get('DJANGO_TEST_POSTGRES', '').lower() not in ('true', '1', 'yes')
+)
+
+if _FORCE_SQLITE or _RUNNING_TESTS:
+    USE_SQLITE = True
+elif _FORCE_POSTGRES:
+    USE_SQLITE = False
+else:
+    USE_SQLITE = not _postgres_is_reachable(_PG_HOST, _PG_PORT)
+
+if USE_SQLITE:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': os.environ.get('POSTGRES_DB', 'risk_web_db'),
+            'USER': os.environ.get('POSTGRES_USER', 'risk_user'),
+            'PASSWORD': os.environ.get('POSTGRES_PASSWORD', 'risk_local_dev_pw'),
+            'HOST': _PG_HOST,
+            'PORT': _PG_PORT,
+        }
+    }
 
 
 # Password validation
@@ -138,7 +172,12 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+
+# Authentication redirects
+LOGIN_URL = 'accounts:login'
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'
 
 
 # Email

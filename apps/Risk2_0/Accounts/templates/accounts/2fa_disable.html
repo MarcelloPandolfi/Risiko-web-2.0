@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Disattiva 2FA — Risiko Web 2.0{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 480px; margin: 1.5rem auto;">
+    <div class="card-header">
+        <h2>Disattiva 2FA</h2>
+        <a href="{% url 'accounts:profile' %}" class="btn btn-sm">Annulla</a>
+    </div>
+
+    <div class="msg msg-warning">
+        Per disattivare la 2FA conferma la tua password attuale e inserisci un codice TOTP valido (o un codice di backup).
+    </div>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}
+                    <div class="msg msg-error" style="margin-top: 0.3rem;">{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-danger btn-block">Disattiva 2FA</button>
+    </form>
+</div>
+{% endblock %}

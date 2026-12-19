@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Risiko Web 2.0{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/demo.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <a class="brand" href="{% url 'lobby:home' %}">Risiko Web 2.0</a>
+            <div class="nav-links">
+                <a href="{% url 'lobby:home' %}">Home / Lobby</a>
+                <a href="{% url 'accounts:leaderboard' %}">Classifica</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'accounts:profile' %}">Profilo &amp; 2FA ({{ user.username }})</a>
+                    <form method="post" action="{% url 'accounts:logout' %}" class="nav-logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-secondary">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}">Accedi</a>
+                    <a href="{% url 'accounts:register' %}" class="btn btn-sm btn-primary">Registrati</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="msg msg-{{ message.tags|default:'info' }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <small>Risiko Web 2.0 &mdash; Interfaccia Demo (Django + SVG + CSS)</small>
+            {% block extra_footer %}{% endblock %}
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Configura 2FA — Risiko Web 2.0{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 640px; margin: 1.5rem auto;">
+    <div class="card-header">
+        <h2>Configura Autenticazione a Due Fattori (TOTP)</h2>
+        <a href="{% url 'accounts:profile' %}" class="btn btn-sm">Torna al profilo</a>
+    </div>
+
+    <p>
+        Aggiungi un nuovo account nella tua app Authenticator (Google Authenticator, FreeOTP, Bitwarden, Authy, ecc.)
+        inserendo manualmente la chiave segreta qui sotto oppure usando l'URI <code>otpauth://</code>.
+    </p>
+
+    <div class="card" style="background: var(--bg-muted); margin-bottom: 1rem;">
+        <p style="margin-top: 0;"><strong>Issuer:</strong> {{ issuer }}</p>
+        <p><strong>Account:</strong> {{ request.user.username }}</p>
+        <p><strong>Tipo:</strong> TOTP (HMAC-SHA1, 6 cifre, passo 30 secondi — RFC 6238)</p>
+        <p style="margin-bottom: 0.4rem;"><strong>Chiave segreta (inserimento manuale Base32):</strong></p>
+        <p style="font-family: monospace; font-size: 1.15rem; letter-spacing: 0.08em; background: #fff; padding: 0.6rem 0.8rem; border: 1px solid var(--border-color); border-radius: var(--radius); margin-top: 0;">
+            {{ formatted_secret }}
+        </p>
+        <p style="margin-bottom: 0.3rem;"><strong>Provisioning URI:</strong></p>
+        <input type="text" readonly value="{{ provisioning_uri }}" style="width: 100%; font-family: monospace; font-size: 0.85rem; padding: 0.45rem; border: 1px solid var(--border-color); border-radius: var(--radius); background: #fff;">
+    </div>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}
+                    <div class="msg msg-error" style="margin-top: 0.3rem;">{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-success btn-block">Conferma e attiva 2FA</button>
+    </form>
+</div>
+{% endblock %}
